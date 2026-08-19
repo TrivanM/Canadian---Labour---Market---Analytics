@@ -1,0 +1,25 @@
+/*
+Canadian Labour Market Analytics
+01 - Database and schema setup
+
+The source CSV was loaded with Snowflake's Load Data wizard into:
+CANADIAN_LABOUR_MARKET.RAW.LABOUR_FORCE_SURVEY_JULY_2026
+
+The wizard inferred the 60 source columns from the Statistics Canada CSV.
+*/
+
+USE ROLE ACCOUNTADMIN;
+
+CREATE DATABASE IF NOT EXISTS CANADIAN_LABOUR_MARKET;
+
+USE DATABASE CANADIAN_LABOUR_MARKET;
+
+CREATE SCHEMA IF NOT EXISTS RAW;
+CREATE SCHEMA IF NOT EXISTS CLEAN;
+CREATE SCHEMA IF NOT EXISTS ANALYTICS;
+
+USE WAREHOUSE COMPUTE_WH;
+
+-- Confirm that the database schemas are available.
+SHOW SCHEMAS IN DATABASE CANADIAN_LABOUR_MARKET;
+
